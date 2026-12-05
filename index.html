@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f7">
+<title>The Birthday Roast Machine 🎂</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+ --pink:#ff6fae;
+ --purple:#9874ff;
+ --blue:#6bcaff;
+ --yellow:#ffcf5a;
+ --ink:#403052;
+ --white:#fff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Nunito,sans-serif;
+ color:var(--ink);
+ min-height:100vh;
+ overflow-x:hidden;
+ background:linear-gradient(135deg,#fff0f7,#edf4ff,#fff6dc,#f5eaff);
+ background-size:300% 300%;
+ animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+ 0%,100%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+}
+
+#decor{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+
+.balloon{
+ position:absolute;
+ bottom:-150px;
+ width:42px;
+ height:54px;
+ border-radius:50% 50% 45% 45%;
+ opacity:.7;
+ animation:floatBalloon linear infinite;
+}
+
+.balloon:after{
+ content:"";
+ position:absolute;
+ width:1px;
+ height:75px;
+ background:#a99;
+ left:50%;
+ top:53px;
+}
+
+@keyframes floatBalloon{
+ 0%{transform:translateY(0) rotate(-8deg)}
+ 50%{transform:translateY(-55vh) rotate(9deg)}
+ 100%{transform:translateY(-125vh) rotate(-8deg)}
+}
+
+.sparkle{
+ position:absolute;
+ color:white;
+ font-size:20px;
+ animation:sparkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle{
+ from{opacity:.2;transform:scale(.6) rotate(0)}
+ to{opacity:1;transform:scale(1.4) rotate(90deg)}
+}
+
+main{
+ position:relative;
+ z-index:2;
+ width:min(680px,100%);
+ padding:25px 17px 65px;
+ margin:auto;
+}
+
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:35px;
+}
+
+.brand{
+ font-family:Fredoka;
+ font-size:18px;
+ color:#9d60cf;
+}
+
+.tag{
+ background:white;
+ border-radius:30px;
+ padding:8px 13px;
+ font-size:11px;
+ font-weight:900;
+ box-shadow:0 5px 15px #aa77aa22;
+}
+
+.hero{
+ text-align:center;
+ padding:30px 5px;
+}
+
+.cake{
+ display:inline-block;
+ font-size:85px;
+ filter:drop-shadow(0 10px 10px #ff9bb455);
+ animation:cakeBounce 2s ease-in-out infinite;
+}
+
+@keyframes cakeBounce{
+ 0%,100%{transform:translateY(0) rotate(-4deg)}
+ 50%{transform:translateY(-15px) rotate(4deg)}
+}
+
+h1{
+ font-family:Fredoka;
+ font-size:clamp(40px,10vw,69px);
+ line-height:1.1;
+ color:#f35c9b;
+ text-shadow:3px 4px 0 #ffc8df;
+ margin:15px 0;
+}
+
+.hero p{
+ color:#826a91;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.card{
+ background:#ffffffdf;
+ border:2px solid white;
+ border-radius:25px;
+ padding:25px 20px;
+ box-shadow:0 15px 40px #aa7db322;
+ backdrop-filter:blur(12px);
+ margin-bottom:20px;
+}
+
+.screen{display:none}
+.screen.active{
+ display:block;
+ animation:appear .55s ease both;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+h2{
+ font-family:Fredoka;
+ font-size:27px;
+ color:#a064d0;
+ margin-bottom:12px;
+}
+
+p{
+ line-height:1.8;
+ font-size:14px;
+}
+
+.muted{
+ color:#907f9c;
+ font-size:12px;
+ margin:12px 0;
+}
+
+input,select{
+ display:block;
+ width:100%;
+ padding:15px;
+ margin:15px 0;
+ background:#fff8fd;
+ border:2px solid #f1d9f0;
+ border-radius:13px;
+ font-family:Nunito;
+ font-size:15px;
+ font-weight:700;
+ color:#554363;
+ outline:none;
+}
+
+input:focus,select:focus{
+ border-color:#e987c1;
+ box-shadow:0 0 0 4px #ffb5d433;
+}
+
+button{
+ font-family:Nunito;
+ cursor:pointer;
+ border:none;
+ font-weight:900;
+ transition:.25s;
+}
+
+button:hover{transform:translateY(-3px)}
+button:active{transform:scale(.97)}
+
+.primary{
+ display:block;
+ width:100%;
+ padding:16px;
+ border-radius:14px;
+ color:white;
+ font-size:14px;
+ background:linear-gradient(100deg,#ff75ae,#ad79ff);
+ box-shadow:0 8px 20px #e88cce55;
+}
+
+.secondary{
+ width:100%;
+ padding:14px;
+ border-radius:13px;
+ color:#8860aa;
+ background:#f4eaff;
+ margin-top:12px;
+}
+
+.progress{
+ width:100%;
+ height:9px;
+ border-radius:20px;
+ background:#f0dfee;
+ overflow:hidden;
+ margin:17px 0 22px;
+}
+
+.progress div{
+ height:100%;
+ width:10%;
+ border-radius:20px;
+ background:linear-gradient(90deg,#ff80b8,#a47aff,#70cfff);
+ transition:width .5s;
+}
+
+.question-number{
+ color:#ee75a9;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+.question{
+ font-family:Fredoka;
+ font-size:25px;
+ margin:15px 0;
+ color:#55406c;
+ line-height:1.4;
+}
+
+.options{
+ display:grid;
+ gap:11px;
+ margin:22px 0;
+}
+
+.option{
+ background:#fff8fc;
+ border:2px solid #f1d8ed;
+ padding:15px;
+ border-radius:14px;
+ text-align:left;
+ color:#614b70;
+ font-size:14px;
+ font-weight:800;
+}
+
+.option.selected{
+ background:#ffe6f3;
+ border-color:#ff75ae;
+ color:#e54b91;
+ box-shadow:0 0 0 3px #ffb5d433;
+}
+
+.option:hover{transform:translateX(4px)}
+
+.next{
+ margin-top:8px;
+}
+
+#roastResult{
+ text-align:left;
+}
+
+.resultTop{
+ text-align:center;
+}
+
+.resultEmoji{
+ font-size:75px;
+ animation:resultBounce 1.2s infinite alternate;
+}
+
+@keyframes resultBounce{
+ to{transform:rotate(12deg) scale(1.1)}
+}
+
+.roastHeading{
+ font-family:Fredoka;
+ font-size:clamp(35px,9vw,55px);
+ text-align:center;
+ color:#f45b9e;
+ margin:10px 0;
+}
+
+.roastText{
+ background:#fff5fa;
+ border-left:5px solid #ff8bb9;
+ border-radius:12px;
+ padding:18px;
+ margin:16px 0;
+ color:#66536f;
+ font-size:14px;
+ line-height:2;
+}
+
+.roastText p{margin-bottom:15px}
+.roastText p:last-child{margin-bottom:0}
+
+.score{
+ display:inline-block;
+ background:#fff0c7;
+ color:#a36b20;
+ border-radius:30px;
+ padding:10px 17px;
+ font-weight:900;
+ margin:12px 0;
+}
+
+.certificate{
+ text-align:center;
+ padding:25px 14px;
+ background:linear-gradient(135deg,#fff0f7,#f2edff,#e9f8ff);
+ border:2px dashed #e99bc9;
+ border-radius:20px;
+ margin:20px 0;
+}
+
+.certificate h2{color:#e76ca8}
+
+.confetti{
+ position:fixed;
+ top:-15px;
+ width:9px;
+ height:13px;
+ z-index:50;
+ pointer-events:none;
+ animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall{
+ to{transform:translateY(110vh) rotate(900deg);opacity:.2}
+}
+
+footer{
+ text-align:center;
+ color:#9b88a8;
+ font-size:11px;
+ margin-top:30px;
+ letter-spacing:2px;
+}
+
+#toast{
+ position:fixed;
+ bottom:20px;
+ left:50%;
+ transform:translate(-50%,100px);
+ background:#7652a0;
+ color:white;
+ padding:13px 18px;
+ border-radius:30px;
+ z-index:100;
+ font-size:12px;
+ transition:.4s;
+ white-space:nowrap;
+}
+
+#toast.show{transform:translate(-50%,0)}
+
+@media(max-width:380px){
+ .card{padding:21px 15px}
+ .cake{font-size:70px}
+ .question{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="decor"></div>
+<div id="toast"></div>
+
+<main>
+
+<header>
+ <div class="brand">🎀 BIRTHDAY LAB</div>
+ <div class="tag">SPECIAL EDITION ✨</div>
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="screen active">
+
+ <div class="hero">
+  <div class="cake">🎂</div>
+  <h1>THE BIRTHDAY<br>ROAST MACHINE!</h1>
+  <p>
+   It's your special day. But unfortunately,<br>
+   we have a few questions for you. 😭
+  </p>
+ </div>
+
+ <div class="card">
+  <h2>WAIT... WHO'S THE BIRTHDAY STAR? 👀</h2>
+  <p class="muted">
+   Enter your name below. Your answers will determine
+   just how badly this website exposes you.
+  </p>
+
+  <input id="personName" maxlength="30"
+   placeholder="Write your name here...">
+
+  <button class="primary" onclick="begin()">
+   LET'S GET THIS PARTY STARTED 🎉
+  </button>
+
+  <p class="muted" style="text-align:center">
+   WARNING: YOUR OWN ANSWERS WILL BE USED AGAINST YOU.
+  </p>
+ </div>
+</section>
+
+<!-- QUESTIONS -->
+
+<section id="quiz" class="screen">
+ <div class="card">
+  <div class="question-number" id="questionNumber">
+   QUESTION 01 / 10
+  </div>
+
+  <div class="progress">
+   <div id="progressBar"></div>
+  </div>
+
+  <h2 id="questionTitle">LET'S FIND OUT...</h2>
+
+  <div class="question" id="questionText"></div>
+
+  <div class="options" id="options"></div>
+
+  <button class="primary next" id="nextBtn" onclick="nextQuestion()">
+   NEXT QUESTION →
+  </button>
+  <p class="muted" style="text-align:center">
+   Be honest. We are judging. Respectfully. 💀
+  </p>
+ </div>
+</section>
+
+<!-- COUNTDOWN -->
+
+<section id="countdown" class="screen">
+ <div class="card" style="text-align:center;padding:45px 15px">
+  <div style="font-size:75px" id="countEmoji">🎂</div>
+  <h2>ANALYZING YOUR ANSWERS...</h2>
+  <p id="countMessage">Calculating your chaos level.</p>
+  <div style="font-family:Fredoka;font-size:75px;color:#f06aa8" id="countNumber">3</div>
+  <p class="muted">PREPARING YOUR PERSONALIZED ROAST...</p>
+ </div>
+</section>
+
+<!-- RESULT -->
+
+<section id="result" class="screen">
+ <div class="card">
+
+  <div class="resultTop">
+   <div class="resultEmoji">😭🔥</div>
+   <div class="roastHeading">YOU'VE BEEN ROASTED!</div>
+   <p id="resultName"></p>
+   <div class="score" id="score"></div>
+  </div>
+
+  <div class="line"></div>
+
+  <div id="roastResult"></div>
+
+  <div class="certificate">
+   <div style="font-size:55px">🏆</div>
+   <h2>OFFICIAL CERTIFICATE</h2>
+   <p>This certifies that</p>
+   <h2 id="certificateName"></h2>
+   <p>
+    has successfully survived the Birthday Roast Machine
+    and earned the legendary title of:
+   </p>
+   <h2 id="certificateTitle">CERTIFIED ICON</h2>
+   <p>Issued with absolutely unnecessary authority. 😂</p>
+  </div>
+
+  <button class="primary" onclick="shareResult()">
+   📲 SHARE MY ROAST
+  </button>
+
+  <button class="secondary" onclick="restart()">
+   🔄 LET ME GET ROASTED AGAIN
+  </button>
+
+ </div>
+</section>
+
+<footer>
+ MADE FOR LAUGHS • BIRTHDAY ROAST MACHINE
+ <br><br>
+ NO FEELINGS WERE INTENTIONALLY HURT. 💗
+</footer>
+
+</main>
+
+<script>
+
+// ---------------------------
+// BACKGROUND ANIMATIONS
+// ---------------------------
+
+const decor=document.getElementById("decor");
+
+const balloonColors=[
+ "#ff8bb8","#9b83ff","#70d5ff",
+ "#ffcf67","#83dfba","#ff9ddc"
+];
+
+for(let i=0;i<17;i++){
+ const b=document.createElement("div");
+ b.className="balloon";
+ b.style.left=Math.random()*100+"%";
+ b.style.background=balloonColors[i%balloonColors.length];
+ b.style.animationDuration=(12+Math.random()*14)+"s";
+ b.style.animationDelay=(-Math.random()*20)+"s";
+ decor.appendChild(b);
+}
+
+for(let i=0;i<22;i++){
+ const s=document.createElement("div");
+ s.className="sparkle";
+ s.textContent="✦";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*3+"s";
+ decor.appendChild(s);
+}
+
+// ---------------------------
+// QUESTIONS AND ANSWERS
+// ---------------------------
+
+const questions=[
+
+ {
+  title:"THE SLEEPING BEAUTY 😴",
+  question:"What's your relationship with sleep?",
+  answers:[
+   "I sleep early like a responsible human.",
+   "One more reel... and suddenly it's 3 AM.",
+   "My alarm and I are lifelong enemies.",
+   "Sleep? I have an entire schedule of procrastination."
+  ]
+ },
+
+ {
+  title:"THE REPLY CHAMPION 📱",
+  question:"How quickly do you reply to messages?",
+  answers:[
+   "Immediately. I am professional.",
+   "After 5 minutes.",
+   "After 5 business days.",
+   "I read it, reply mentally, and forget."
+  ]
+ },
+
+ {
+  title:"THE FOOD EXPERT 🍕",
+  question:"Someone offers you free food. Your reaction?",
+  answers:[
+   "WHERE? WHEN? HOW MUCH?",
+   "I was hungry anyway.",
+   "I suddenly become everyone's best friend.",
+   "Free food is my love language."
+  ]
+ },
+
+ {
+  title:"THE DRAMA DEPARTMENT 🎭",
+  question:"How dramatic are you?",
+  answers:[
+   "Very calm and peaceful.",
+   "A little dramatic sometimes.",
+   "My life needs background music.",
+   "Even my smallest inconvenience deserves a movie."
+  ]
+ },
+
+ {
+  title:"THE SOCIAL BATTERY 🔋",
+  question:"What's your favourite weekend plan?",
+  answers:[
+   "Going out with friends.",
+   "Staying home and relaxing.",
+   "Going out, then immediately regretting it.",
+   "Making plans and cancelling them."
+  ]
+ },
+
+ {
+  title:"THE CAMERA ADDICTION 📸",
+  question:"How many pictures do you take for one good photo?",
+  answers:[
+   "One. Natural talent.",
+   "Around 10.",
+   "At least 50.",
+   "Enough to fill an entire cloud server."
+  ]
+ },
+
+ {
+  title:"THE PROCRASTINATION KING/QUEEN ⏰",
+  question:"When do you usually complete your work?",
+  answers:[
+   "Well before the deadline.",
+   "One day before.",
+   "At the very last minute.",
+   "I work best under imaginary pressure."
+  ]
+ },
+
+ {
+  title:"THE OVERTHINKING CLUB 🧠",
+  question:"Someone replies 'OK'. What happens next?",
+  answers:[
+   "Nothing. It's just OK.",
+   "Maybe they are busy.",
+   "I start investigating the entire conversation.",
+   "I have already imagined 17 different situations."
+  ]
+ },
+
+ {
+  title:"THE MAIN CHARACTER 🎬",
+  question:"If your life were a movie, what genre would it be?",
+  answers:[
+   "A wholesome comedy.",
+   "A romantic comedy.",
+   "A complete disaster comedy.",
+   "A movie where nobody understands the plot."
+  ]
+ },
+
+ {
+  title:"THE FINAL BOSS 👑",
+  question:"How would you describe yourself?",
+  answers:[
+   "An innocent little angel.",
+   "A walking bundle of energy.",
+   "A professional troublemaker.",
+   "A limited edition problem with unlimited confidence."
+  ]
+ }
+
+];
+
+// ---------------------------
+// GAME STATE
+// ---------------------------
+
+let player="";
+let current=0;
+let selected=[];
+let roastMessage="";
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function begin(){
+ const input=document.getElementById("personName").value.trim();
+
+ if(!input){
+  toast("HEY! ENTER YOUR NAME FIRST 😂");
+  return;
+ }
+
+ player=input;
+ current=0;
+ selected=[];
+ loadQuestion();
+ showScreen("quiz");
+}
+
+// ---------------------------
+// QUESTION RENDERING
+// ---------------------------
+
+function loadQuestion(){
+ const q=questions[current];
+
+ document.getElementById("questionNumber").textContent=
+ "QUESTION "+String(current+1).padStart(2,"0")+" / 10";
+
+ document.getElementById("progressBar").style.width=
+ ((current+1)/10*100)+"%";
+
+ document.getElementById("questionTitle").textContent=q.title;
+ document.getElementById("questionText").textContent=q.question;
+
+ const box=document.getElementById("options");
+ box.innerHTML="";
+
+ q.answers.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=answer;
+
+  btn.onclick=()=>{
+   selected[current]=index;
+
+   box.querySelectorAll(".option").forEach(b=>{
+    b.classList.remove("selected");
+   });
+
+   btn.classList.add("selected");
+  };
+
+  box.appendChild(btn);
+ });
+
+ document.getElementById("nextBtn").textContent=
+ current===9?"REVEAL MY ROAST 🔥":"NEXT QUESTION →";
+}
+
+function nextQuestion(){
+ if(selected[current]===undefined){
+  toast("PICK AN ANSWER FIRST! 👀");
+  return;
+ }
+
+ if(current<9){
+  current++;
+  loadQuestion();
+ }else{
+  startCountdown();
+ }
+}
+
+// ---------------------------
+// COUNTDOWN
+// ---------------------------
+
+function startCountdown(){
+ showScreen("countdown");
+
+ const messages=[
+  "Analyzing your questionable decisions...",
+  "Consulting the friendship department...",
+  "Collecting evidence from your answers...",
+  "Your roast is almost ready..."
+ ];
+
+ let count=3;
+ document.getElementById("countNumber").textContent=count;
+
+ const interval=setInterval(()=>{
+  count--;
+
+  if(count>0){
+   document.getElementById("countNumber").textContent=count;
+   document.getElementById("countMessage").textContent=
+   messages[3-count];
+  }else{
+   clearInterval(interval);
+   generateRoast();
+  }
+ },1100);
+}
+
+// ---------------------------
+// PERSONALIZED ROAST
+// ---------------------------
+
+function generateRoast(){
+
+ const sleep=[
+  "Your sleep schedule is apparently a suggestion, not a rule. Even your pillow has stopped expecting you at a reasonable hour.",
+  "You and your alarm clock are in a relationship that nobody understands. Every morning is another breakup.",
+  "At this point, your bed deserves employee-of-the-month for handling your responsibilities.",
+  "Your sleep schedule is so unpredictable that even your dreams need a calendar invitation."
+ ];
+
+ const replies=[
+  "Your messaging skills are impressive. You can receive a message, read it, think about replying, and somehow complete absolutely nothing.",
+  "Your reply speed deserves its own postal service. By the time you answer, the conversation has entered a historical archive.",
+  "You are not ignoring people. You're just operating on a completely different time zone.",
+  "Your phone has notifications. Your contacts have hope. Unfortunately, neither seems to be getting results."
+ ];
+
+ const food=[
+  "You don't follow a food schedule. You follow a food opportunity. If there's a free meal, suddenly your entire personality becomes hospitality.",
+  "Your loyalty to food is genuinely inspiring. Friends come and go, but snacks? Snacks are forever.",
+  "Your stomach is clearly the CEO. Everyone else is just an employee waiting for lunch break.",
+  "If free food were an Olympic sport, you'd already have a national record."
+ ];
+
+ const drama=[
+  "Your life doesn't need a director. Your everyday situations already come with unnecessary plot twists and background music.",
+  "You could turn a minor inconvenience into a three-season television series.",
+  "Your dramatic energy is so powerful that even a dropped spoon deserves a moment of silence.",
+  "You don't experience ordinary situations. You experience cinematic events with a suspiciously large budget."
+ ];
+
+ const weekend=[
+  "You make plans with the confidence of a motivational speaker and cancel them with the efficiency of a professional.",
+  "Your social battery has two settings: 100% energy and please do not contact me.",
+  "You want to go out, but you also want to stay home. Your weekend plans are basically a committee meeting.",
+  "Your favourite hobby is probably making plans and then negotiating with yourself about whether to attend."
+ ];
+
+ const camera=[
+  "Your gallery probably contains 700 versions of the same photo. NASA could launch a satellite using that storage space.",
+  "You don't take pictures. You conduct an entire photographic investigation before approving one.",
+  "Your camera roll has more deleted memories than actual memories.",
+  "One good photo requires a full production team, seventeen retakes and a small miracle."
+ ];
+
+ const work=[
+  "You don't manage deadlines. You negotiate with them until they become personal enemies.",
+  "Your productivity has a very interesting business model: zero activity followed by sudden panic.",
+  "Your favourite motivational quote is probably 'I'll do it tomorrow'. Tomorrow is now a permanent employee.",
+  "Your work ethic appears exclusively during the final countdown. Scientists are still studying this phenomenon."
+ ];
+
+ const thinking=[
+  "Your brain has 47 tabs open, three are playing music, and nobody knows which one.",
+  "You could turn a two-letter reply into a full investigative documentary.",
+  "Your imagination is working overtime while reality is just sitting there wondering what happened.",
+  "You don't overthink. You offer your thoughts unlimited premium membership."
+ ];
+
+ const movie=[
+  "Your movie would be a comedy because nobody would believe the plot if it were presented as a true story.",
+  "Your romantic comedy would have 90 minutes of confusion and 10 minutes of figuring out what was happening.",
+  "Your life has so many unexpected plot twists that even the audience would ask for a recap.",
+  "Your movie title would probably be 'What Is Even Happening?' and honestly, we'd watch it."
+ ];
+
+ const personality=[
+  "You call yourself innocent, but your answers have submitted a different report to management.",
+  "You are a walking energy drink with occasional software updates.",
+  "Your troublemaking department seems to be operating 24/7 without a holiday policy.",
+  "You are apparently a limited edition. The manufacturer should probably explain the warranty."
+ ];
+
+ const groups=[
+  sleep,replies,food,drama,weekend,camera,work,thinking,movie,personality
+ ];
+
+ const openings=[
+  "First of all, congratulati
